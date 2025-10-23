@@ -26,7 +26,7 @@
         {# Collect all timestamps from valid_from and valid_to columns across relations #}
         distinct_updates as (
             {% for relation in relations %}
-            select {{ join_keys_csv }}, _valid_from::timestamp_tz as _updated_at from {{ relation }}
+            select {{ join_keys_csv }}, _valid_from::timestamp as _updated_at from {{ relation }}
             {% if not loop.last %}union{%- endif %}
             {% endfor %}
         ),

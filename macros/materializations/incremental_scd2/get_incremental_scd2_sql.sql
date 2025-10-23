@@ -72,7 +72,7 @@ using (
                 'new' as _source,
                 17 as _priority,
                 {{ dbt_utils.generate_surrogate_key(scd2_unique_key) }} as _scd2_key,
-                {{ dbt_utils.generate_surrogate_key(scd_check_columns | list) }} as _scd2_hash,
+                {{ dbt_utils.generate_surrogate_key(scd_check_columns | list) }} as _scd2_hash
             from {{ temp_relation }}
         )
         -- select * from new_records order by {{ unique_keys_csv }}, {{ updated_at_col }} limit 137;
@@ -84,7 +84,7 @@ using (
                 'previous' as _source,
                 0 as _priority,
                 {{ dbt_utils.generate_surrogate_key(dbt_scd2_utils.prefix_array_elements(scd2_unique_key, 'p.')) }} as _scd2_key,
-                {{ dbt_utils.generate_surrogate_key(dbt_scd2_utils.prefix_array_elements(scd_check_columns, 'p.')) }} as _scd2_hash,
+                {{ dbt_utils.generate_surrogate_key(dbt_scd2_utils.prefix_array_elements(scd_check_columns, 'p.')) }} as _scd2_hash
             from {{ this }} as p
             where exists (
                 select 1
@@ -110,7 +110,7 @@ using (
                 _source,
                 _priority,
                 _scd2_key,
-                _scd2_hash,
+                _scd2_hash
             from new_records
             
             union all
@@ -122,7 +122,7 @@ using (
                 _source,
                 _priority,
                 _scd2_key,
-                _scd2_hash,
+                _scd2_hash
             from previous_record
         )
         -- select * from all_records {{ unique_keys_csv }}, {{ updated_at_col }} limit 321;

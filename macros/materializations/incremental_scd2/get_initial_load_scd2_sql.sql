@@ -52,7 +52,7 @@ with source_data as (
   select
     *,
     {{ dbt_utils.generate_surrogate_key(scd2_unique_key) }} as _scd2_key,
-    {{ dbt_utils.generate_surrogate_key(scd_check_columns | list) }} as _scd2_hash,
+    {{ dbt_utils.generate_surrogate_key(scd_check_columns | list) }} as _scd2_hash
   from {{ temp_relation }}
 ),
 
